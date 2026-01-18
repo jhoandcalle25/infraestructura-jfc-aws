@@ -48,6 +48,7 @@ resource "aws_cloudfront_distribution" "web_distribution" {
     cloudfront_default_certificate = true
   }
 
+  # WAF v2 association (solo si está habilitado)
   web_acl_id = var.enable_waf ? aws_wafv2_web_acl.cloudfront_waf[0].arn : null
 
   tags = {

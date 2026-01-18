@@ -1,0 +1,39 @@
+# Configuración para ambiente de Desarrollo
+region_aws   = "us-east-1"
+project_name = "infra-jfc"
+environment  = "dev"
+owner        = "TuNombre"
+
+# Networking - Desarrollo (rangos más pequeños)
+vpc_cidr                 = "10.0.0.0/16"
+subnet_publicas_cidr     = ["10.0.1.0/24", "10.0.2.0/24"]
+subnet_privadas_cidr     = ["10.0.3.0/24", "10.0.4.0/24"]
+subnet_db_privadas_cidr  = ["10.0.5.0/24", "10.0.6.0/24"]
+azs                      = ["us-east-1a", "us-east-1b"]
+
+# ECS Configuration - Desarrollo (recursos mínimos)
+container_port      = 80
+health_check_path   = "/"
+ecs_min_capacity    = 1
+ecs_max_capacity    = 2
+ecs_cpu_target      = 70
+ecs_task_cpu        = 256
+ecs_task_memory     = 512
+container_image     = "nginx:latest"
+
+# Database Configuration - Desarrollo
+db_name                        = "appdb_dev"
+db_master_username             = "admin"
+db_master_password             = "CAMBIAR_POR_PASSWORD_SEGURO"
+aurora_instance_class          = "db.t3.medium"
+aurora_replica_count           = 0  # Sin réplicas en dev
+aurora_backup_retention_period = 1  # Backup mínimo
+aurora_engine_version          = "8.0.mysql_aurora.3.04.0"
+
+# CloudFront and WAF - Deshabilitado en desarrollo
+enable_cloudfront        = false
+enable_waf              = false
+cloudfront_price_class  = "PriceClass_100"
+cloudfront_default_ttl  = 3600
+cloudfront_max_ttl      = 86400
+acm_certificate_arn     = ""
